@@ -1,0 +1,17 @@
+{
+  "name": "rpl-006",
+  "version": "1.0.0",
+  "description": "Aplikasi web **PHP Native + MySQL + Pure Native CSS** yang diimplementasikan berdasarkan dokumen perancangan UML ([Makalah_UML_Team_FixKampus Lengkap.pdf](Makalah_UML_Team_FixKampus%20Lengkap.pdf)).",
+  "main": "index.js",
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/tailwind.css --minify",
+    "watch:css": "npx @tailwindcss/cli -i ./src/input.css -o ./assets/css/tailwind.css --watch"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

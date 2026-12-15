@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@source "../*.php";
+@source "../admin/*.php";
+@source "../pelapor/*.php";
+@source "../petugas/*.php";
+@source "../includes/*.php";
+@source "../assets/js/*.js";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f7f8fa;
+    color: #18181b;
+  }
+}
+
+/* Signature FlowAI subtle vertical hatch footer strip */
+.bg-hatch-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #e4e4e7 0px,
+    #e4e4e7 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+/* Subtle dot grid for auth & template preview headers */
+.bg-dot-grid {
+  background-image: radial-gradient(#d4d4d8 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Reusable clean form inputs & buttons via @layer components */
+@layer components {
+  .fk-input {
+    @apply w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 placeholder:text-zinc-400 transition focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10;
+  }
+
+  .fk-select {
+    @apply w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 transition focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10;
+  }
+
+  .fk-textarea {
+    @apply w-full min-h-[110px] rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 placeholder:text-zinc-400 transition focus:border-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10;
+  }
+
+  .fk-label {
+    @apply mb-1.5 block text-xs font-medium text-zinc-700;
+  }
+
+  .fk-btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-zinc-800 active:scale-[0.99] cursor-pointer;
+  }
+
+  .fk-btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3.5 py-2 text-xs font-medium text-zinc-700 shadow-2xs transition hover:bg-zinc-50 hover:text-zinc-900 cursor-pointer;
+  }
+
+  .fk-btn-success {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-emerald-700 cursor-pointer;
+  }
+
+  .fk-btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-rose-700 cursor-pointer;
+  }
+
+  .fk-btn-warning {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-amber-600 cursor-pointer;
+  }
+
+  .fk-btn-sm {
+    @apply px-2.5 py-1.5 text-[11.5px];
+  }
+
+  .fk-card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)] overflow-hidden;
+  }
+
+  .fk-card-header {
+    @apply flex items-center justify-between gap-3 border-b border-zinc-100 px-5 py-3.5;
+  }
+
+  .fk-card-title {
+    @apply text-sm font-semibold text-zinc-900 tracking-tight;
+  }
+
+  .fk-badge {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium whitespace-nowrap;
+  }
+}
