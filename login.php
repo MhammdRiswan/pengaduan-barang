@@ -44,7 +44,8 @@ render_auth_header('Login');
 ?>
 <div class="fk-card p-6 sm:p-8 shadow-sm">
     <div class="mb-6 text-center">
-        <div class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs">
+        <div
+            class="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-xs">
             <?= svg_icon('brand', 'w-5 h-5') ?>
         </div>
         <h1 class="text-xl font-bold tracking-tight text-zinc-900"><?= e(APP_NAME) ?></h1>
@@ -59,20 +60,20 @@ render_auth_header('Login');
         <?= csrf_field() ?>
         <div>
             <label for="email" class="fk-label">Email</label>
-            <input type="email" id="email" name="email" class="fk-input"
-                   value="<?= e($emailInput) ?>" placeholder="nama@undipa.ac.id" required autofocus>
+            <input type="email" id="email" name="email" class="fk-input" value="<?= e($emailInput) ?>"
+                placeholder="nama@undipa.ac.id" required autofocus>
         </div>
 
         <div>
             <label for="password" class="fk-label">Password</label>
-            <input type="password" id="password" name="password" class="fk-input"
-                   placeholder="Masukkan password" required>
+            <input type="password" id="password" name="password" class="fk-input" placeholder="Masukkan password"
+                required>
         </div>
 
         <button type="submit" class="fk-btn-primary w-full py-2.5 text-xs">Masuk ke Sistem</button>
     </form>
 
-    <div class="mt-5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5">
+    <!-- <div class="mt-5 rounded-xl border border-zinc-200/80 bg-zinc-50/70 p-3.5">
         <div class="mb-2 text-[11px] font-medium text-zinc-500">Akun Demo Cepat (Klik untuk isi otomatis):</div>
         <div class="grid grid-cols-2 gap-2">
             <button type="button" class="fk-btn-secondary fk-btn-sm justify-center"
@@ -92,11 +93,12 @@ render_auth_header('Login');
                 Petugas
             </button>
         </div>
-    </div>
+    </div> -->
 
     <div class="mt-5 text-center text-xs text-zinc-500">
         Belum punya akun Pelapor?
-        <a href="<?= e(url('/register.php')) ?>" class="font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900">
+        <a href="<?= e(url('/register.php')) ?>"
+            class="font-semibold text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900">
             Daftar di sini
         </a>
     </div>

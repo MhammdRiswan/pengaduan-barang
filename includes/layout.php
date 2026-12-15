@@ -84,6 +84,7 @@ function svg_icon(string $name, string $class = 'w-4 h-4'): string
         'bell' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>',
         'logout' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
         'sparkle' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"/><path d="M19 16l.8 1.8L21.5 18.5l-1.7.7L19 21l-.8-1.8-1.7-.7 1.7-.7L19 16z"/></svg>',
+        'check-circle' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 12.2l2 2 4-4.2"/></svg>',
         'calendar' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
         'panel' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>',
         'dotted-circle' => '<svg class="' . $class . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2.5 3"><circle cx="12" cy="12" r="8"/></svg>',
@@ -110,6 +111,7 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
     ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -119,13 +121,15 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(url('/assets/css/tailwind.css')) ?>">
 </head>
+
 <body class="min-h-screen bg-[#f7f8fa] text-zinc-900 antialiased">
     <!-- Mobile Sidebar Backdrop -->
     <div id="sidebarBackdrop" class="fixed inset-0 z-40 hidden bg-zinc-900/30 backdrop-blur-[1px] lg:hidden"></div>
 
     <div class="flex min-h-screen">
         <!-- Sidebar -->
-        <aside id="sidebar" class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-zinc-200/80 bg-white transition-transform duration-200 ease-out lg:static lg:translate-x-0">
+        <aside id="sidebar"
+            class="fixed inset-y-0 left-0 z-50 flex w-64 -translate-x-full flex-col border-r border-zinc-200/80 bg-white transition-transform duration-200 ease-out lg:static lg:translate-x-0">
             <!-- Brand Header -->
             <div class="flex h-14 shrink-0 items-center justify-between border-b border-zinc-100 px-4">
                 <a href="<?= e(dashboard_url_for_role($role)) ?>" class="flex items-center gap-2.5">
@@ -134,7 +138,9 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
                     </span>
                     <span class="text-sm font-bold tracking-tight text-zinc-900"><?= e(APP_NAME) ?></span>
                 </a>
-                <button type="button" id="sidebarCloseBtn" class="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 lg:hidden" aria-label="Tutup Menu">
+                <button type="button" id="sidebarCloseBtn"
+                    class="rounded-md p-1 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 lg:hidden"
+                    aria-label="Tutup Menu">
                     <?= svg_icon('panel', 'w-4 h-4') ?>
                 </button>
                 <span class="hidden rounded-md p-1 text-zinc-400 lg:inline-flex" title="<?= e(APP_CAMPUS) ?>">
@@ -154,18 +160,20 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
                         <?php foreach ($mainNavs as $item):
                             $isActive = $activeNav === $item['key'];
                         ?>
-                            <a href="<?= e($item['href']) ?>"
-                               class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors <?= $isActive ? 'bg-zinc-100/90 font-semibold text-zinc-900' : 'font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900' ?>">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <span class="<?= $isActive ? 'text-zinc-900' : 'text-zinc-400' ?>"><?= svg_icon($item['icon'], 'w-4 h-4') ?></span>
-                                    <span class="truncate"><?= e($item['label']) ?></span>
-                                </span>
-                                <?php if (!empty($item['badge'])): ?>
-                                    <span class="ml-2 rounded-md border px-1.5 py-0.5 text-[10.5px] font-semibold <?= e($item['badgeClass'] ?? 'bg-zinc-100 text-zinc-700 border-zinc-200') ?>">
-                                        <?= e($item['badge']) ?>
-                                    </span>
-                                <?php endif; ?>
-                            </a>
+                        <a href="<?= e($item['href']) ?>"
+                            class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors <?= $isActive ? 'bg-zinc-100/90 font-semibold text-zinc-900' : 'font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900' ?>">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <span
+                                    class="<?= $isActive ? 'text-zinc-900' : 'text-zinc-400' ?>"><?= svg_icon($item['icon'], 'w-4 h-4') ?></span>
+                                <span class="truncate"><?= e($item['label']) ?></span>
+                            </span>
+                            <?php if (!empty($item['badge'])): ?>
+                            <span
+                                class="ml-2 rounded-md border px-1.5 py-0.5 text-[10.5px] font-semibold <?= e($item['badgeClass'] ?? 'bg-zinc-100 text-zinc-700 border-zinc-200') ?>">
+                                <?= e($item['badge']) ?>
+                            </span>
+                            <?php endif; ?>
+                        </a>
                         <?php endforeach; ?>
                     </nav>
                 </div>
@@ -180,50 +188,55 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
                         <?php foreach ($manageNavs as $item):
                             $isActive = $activeNav === $item['key'];
                         ?>
-                            <a href="<?= e($item['href']) ?>"
-                               class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors <?= $isActive ? 'bg-zinc-100/90 font-semibold text-zinc-900' : 'font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900' ?>">
-                                <span class="flex items-center gap-2.5 min-w-0">
-                                    <span class="<?= $isActive ? 'text-zinc-900' : 'text-zinc-400' ?>"><?= svg_icon($item['icon'], 'w-4 h-4') ?></span>
-                                    <span class="truncate"><?= e($item['label']) ?></span>
-                                </span>
-                            </a>
+                        <a href="<?= e($item['href']) ?>"
+                            class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] transition-colors <?= $isActive ? 'bg-zinc-100/90 font-semibold text-zinc-900' : 'font-medium text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900' ?>">
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <span
+                                    class="<?= $isActive ? 'text-zinc-900' : 'text-zinc-400' ?>"><?= svg_icon($item['icon'], 'w-4 h-4') ?></span>
+                                <span class="truncate"><?= e($item['label']) ?></span>
+                            </span>
+                        </a>
                         <?php endforeach; ?>
-                        <div class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-zinc-500">
+                        <!-- <div class="flex items-center justify-between rounded-lg px-2.5 py-2 text-[13px] font-medium text-zinc-500">
                             <span class="flex items-center gap-2.5">
                                 <span class="h-4 w-4 rounded-full border border-zinc-300 bg-zinc-50 flex items-center justify-center text-[9px]">☀</span>
                                 <span>Mode Kampus</span>
                             </span>
                             <span class="rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600">Aktif</span>
-                        </div>
+                        </div> -->
                     </nav>
                 </div>
 
                 <!-- Aktivitas / Laporan Terbaru di Sidebar -->
                 <?php if (!empty($recentItems)): ?>
-                    <div class="border-t border-zinc-100 pt-4">
-                        <div class="mb-2 flex items-center justify-between px-2.5 text-[11px] font-medium text-zinc-400">
-                            <span class="flex items-center gap-1.5">
-                                <?= svg_icon('dotted-circle', 'w-3.5 h-3.5 text-zinc-400') ?>
-                                <span><?= $role === 'petugas' ? 'Tugas Terkini' : 'Laporan Terkini' ?></span>
-                            </span>
-                            <a href="<?= e(get_search_action($role)) ?>" class="text-zinc-400 hover:text-zinc-700" title="Lihat Semua">+</a>
-                        </div>
-                        <div class="space-y-0.5">
-                            <?php foreach ($recentItems as $ri):
+                <div class="border-t border-zinc-100 pt-4">
+                    <div class="mb-2 flex items-center justify-between px-2.5 text-[11px] font-medium text-zinc-400">
+                        <span class="flex items-center gap-1.5">
+                            <?= svg_icon('dotted-circle', 'w-3.5 h-3.5 text-zinc-400') ?>
+                            <span><?= $role === 'petugas' ? 'Tugas Terkini' : 'Laporan Terkini' ?></span>
+                        </span>
+                        <a href="<?= e(get_search_action($role)) ?>" class="text-zinc-400 hover:text-zinc-700"
+                            title="Lihat Semua">+</a>
+                    </div>
+                    <div class="space-y-0.5">
+                        <?php foreach ($recentItems as $ri):
                                 $meta = kategori_meta($ri['kategori']);
                             ?>
-                                <a href="<?= e($ri['href']) ?>" class="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900">
-                                    <span class="flex items-center gap-2 min-w-0">
-                                        <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md" style="background: <?= e($meta['bg']) ?>; color: <?= e($meta['color']) ?>;">
-                                            <span class="w-3 h-3 block [&>svg]:w-full [&>svg]:h-full"><?= $meta['svg'] ?></span>
-                                        </span>
-                                        <span class="truncate"><?= e($ri['lokasi']) ?></span>
-                                    </span>
-                                    <span class="h-1.5 w-1.5 shrink-0 rounded-full <?= e(status_dot_color($ri['status'])) ?>" title="<?= e($ri['status']) ?>"></span>
-                                </a>
-                            <?php endforeach; ?>
-                        </div>
+                        <a href="<?= e($ri['href']) ?>"
+                            class="group flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12.5px] text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900">
+                            <span class="flex items-center gap-2 min-w-0">
+                                <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-md"
+                                    style="background: <?= e($meta['bg']) ?>; color: <?= e($meta['color']) ?>;">
+                                    <span class="w-3 h-3 block [&>svg]:w-full [&>svg]:h-full"><?= $meta['svg'] ?></span>
+                                </span>
+                                <span class="truncate"><?= e($ri['lokasi']) ?></span>
+                            </span>
+                            <span class="h-1.5 w-1.5 shrink-0 rounded-full <?= e(status_dot_color($ri['status'])) ?>"
+                                title="<?= e($ri['status']) ?>"></span>
+                        </a>
+                        <?php endforeach; ?>
                     </div>
+                </div>
                 <?php endif; ?>
             </div>
 
@@ -239,33 +252,35 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
                         <span class="text-[11px] font-medium text-zinc-500 tabular-nums"><?= $pctSummary ?>%</span>
                     </div>
                     <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-zinc-200/80">
-                        <div class="h-full rounded-full bg-zinc-900 transition-all" style="width: <?= $pctSummary ?>%;"></div>
+                        <div class="h-full rounded-full bg-zinc-900 transition-all" style="width: <?= $pctSummary ?>%;">
+                        </div>
                     </div>
                     <p class="mt-1.5 text-[11px] leading-snug text-zinc-500"><?= e($summary['label']) ?></p>
                     <a href="<?= e($summary['href']) ?>"
-                       class="mt-2.5 flex w-full items-center justify-center rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[11.5px] font-medium text-zinc-800 shadow-2xs transition hover:bg-zinc-100">
+                        class="mt-2.5 flex w-full items-center justify-center rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-[11.5px] font-medium text-zinc-800 shadow-2xs transition hover:bg-zinc-100">
                         <?= e($summary['cta']) ?>
                     </a>
                 </div>
 
                 <?php if ($user): ?>
-                    <div class="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/70 bg-white px-2.5 py-2">
-                        <a href="<?= e(url('/profil.php')) ?>" class="flex min-w-0 items-center gap-2.5">
-                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white">
-                                <?= e(strtoupper(mb_substr($user['nama'], 0, 1))) ?>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="truncate text-xs font-semibold text-zinc-900"><?= e($user['nama']) ?></div>
-                                <div class="truncate text-[11px] text-zinc-400"><?= e($user['email']) ?></div>
-                            </div>
-                        </a>
-                        <a href="<?= e(url('/logout.php')) ?>"
-                           class="shrink-0 rounded-lg p-1.5 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600"
-                           title="Keluar Akun"
-                           data-confirm="Yakin ingin keluar dari akun?">
-                            <?= svg_icon('logout', 'w-4 h-4') ?>
-                        </a>
-                    </div>
+                <div
+                    class="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/70 bg-white px-2.5 py-2">
+                    <a href="<?= e(url('/profil.php')) ?>" class="flex min-w-0 items-center gap-2.5">
+                        <div
+                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-zinc-900 text-xs font-semibold text-white">
+                            <?= e(strtoupper(mb_substr($user['nama'], 0, 1))) ?>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="truncate text-xs font-semibold text-zinc-900"><?= e($user['nama']) ?></div>
+                            <div class="truncate text-[11px] text-zinc-400"><?= e($user['email']) ?></div>
+                        </div>
+                    </a>
+                    <a href="<?= e(url('/logout.php')) ?>"
+                        class="shrink-0 rounded-lg p-1.5 text-zinc-400 transition hover:bg-rose-50 hover:text-rose-600"
+                        title="Keluar Akun" data-confirm="Yakin ingin keluar dari akun?">
+                        <?= svg_icon('logout', 'w-4 h-4') ?>
+                    </a>
+                </div>
                 <?php endif; ?>
             </div>
         </aside>
@@ -273,13 +288,16 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
         <!-- Main Workspace -->
         <div class="flex min-w-0 flex-1 flex-col">
             <!-- Sticky Topbar -->
-            <header class="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-zinc-200/80 bg-white/95 px-4 backdrop-blur lg:px-7">
+            <header
+                class="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-4 border-b border-zinc-200/80 bg-white/95 px-4 backdrop-blur lg:px-7">
                 <div class="flex items-center gap-3 min-w-0">
                     <button type="button" id="menuToggle"
-                            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 lg:hidden"
-                            aria-label="Buka Menu">
+                        class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 lg:hidden"
+                        aria-label="Buka Menu">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+                            <line x1="3" y1="6" x2="21" y2="6" />
+                            <line x1="3" y1="12" x2="21" y2="12" />
+                            <line x1="3" y1="18" x2="21" y2="18" />
                         </svg>
                     </button>
                     <div class="flex items-center gap-2 text-sm font-medium text-zinc-800 truncate">
@@ -293,26 +311,26 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
                         <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-zinc-400">
                             <?= svg_icon('search', 'w-3.5 h-3.5') ?>
                         </span>
-                        <input type="text" name="q" value="<?= e($searchQuery) ?>"
-                               placeholder="Cari laporan, lokasi..."
-                               aria-label="Pencarian"
-                               class="h-9 w-56 md:w-64 rounded-lg border border-zinc-200/90 bg-zinc-50/70 pl-8 pr-3 text-xs text-zinc-800 placeholder:text-zinc-400 transition focus:border-zinc-900 focus:bg-white focus:outline-none">
+                        <input type="text" name="q" value="<?= e($searchQuery) ?>" placeholder="Cari laporan, lokasi..."
+                            aria-label="Pencarian"
+                            class="h-9 w-56 md:w-64 rounded-lg border border-zinc-200/90 bg-zinc-50/70 pl-8 pr-3 text-xs text-zinc-800 placeholder:text-zinc-400 transition focus:border-zinc-900 focus:bg-white focus:outline-none">
                     </form>
 
                     <a href="<?= e($quickAct['href']) ?>"
-                       class="hidden md:inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs transition hover:bg-zinc-50 hover:text-zinc-900">
+                        class="hidden md:inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 shadow-2xs transition hover:bg-zinc-50 hover:text-zinc-900">
                         <span class="text-zinc-500"><?= svg_icon('sparkle', 'w-3.5 h-3.5') ?></span>
                         <span><?= e($quickAct['label']) ?></span>
                     </a>
 
                     <a href="<?= e($notif['href']) ?>"
-                       class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 shadow-2xs transition hover:bg-zinc-50 hover:text-zinc-900"
-                       title="<?= e($notif['label']) ?>">
+                        class="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 shadow-2xs transition hover:bg-zinc-50 hover:text-zinc-900"
+                        title="<?= e($notif['label']) ?>">
                         <?= svg_icon('bell', 'w-4 h-4') ?>
                         <?php if ($notif['count'] > 0): ?>
-                            <span class="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
-                                <?= (int) $notif['count'] ?>
-                            </span>
+                        <span
+                            class="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-rose-500 px-1 text-[10px] font-bold text-white ring-2 ring-white">
+                            <?= (int) $notif['count'] ?>
+                        </span>
                         <?php endif; ?>
                     </a>
                 </div>
@@ -321,14 +339,15 @@ function render_header(string $pageTitle, string $activeNav = '', bool $showHead
             <!-- Page Content -->
             <main class="mx-auto w-full max-w-[1440px] flex-1 p-4 sm:p-6 lg:p-7">
                 <?php if ($showHeadingBar): ?>
-                    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-                        <div>
-                            <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900"><?= e($pageTitle) ?></h1>
-                        </div>
+                <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-900"><?= e($pageTitle) ?>
+                        </h1>
                     </div>
+                </div>
                 <?php endif; ?>
                 <?php render_flash_messages(); ?>
-    <?php
+                <?php
 }
 
 function render_footer(): void
@@ -336,25 +355,30 @@ function render_footer(): void
     ?>
             </main>
             <footer class="border-t border-zinc-200/70 bg-white/60 px-6 py-3.5 text-center text-xs text-zinc-400">
-                &copy; <?= date('Y') ?> <strong class="font-medium text-zinc-600"><?= e(APP_NAME) ?></strong> — Sistem Pengaduan Fasilitas Kampus (<?= e(APP_CAMPUS) ?>)
+                &copy; <?= date('Y') ?> <strong class="font-medium text-zinc-600"><?= e(APP_NAME) ?></strong> — Sistem
+                Pengaduan Fasilitas Kampus (<?= e(APP_CAMPUS) ?>)
             </footer>
         </div>
     </div>
 
     <!-- Photo Lightbox Modal -->
-    <div id="photoLightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/85 p-4 backdrop-blur-xs" aria-hidden="true">
+    <div id="photoLightbox"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-zinc-950/85 p-4 backdrop-blur-xs"
+        aria-hidden="true">
         <button type="button" id="lightboxClose" aria-label="Tutup Foto"
-                class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20 cursor-pointer">&times;</button>
+            class="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-xl text-white transition hover:bg-white/20 cursor-pointer">&times;</button>
         <div class="flex max-h-[90vh] max-w-4xl flex-col items-center gap-3">
-            <img src="" alt="Preview Foto Pengaduan" id="lightboxImg" class="max-h-[80vh] max-w-full rounded-xl border border-white/15 object-contain shadow-2xl">
+            <img src="" alt="Preview Foto Pengaduan" id="lightboxImg"
+                class="max-h-[80vh] max-w-full rounded-xl border border-white/15 object-contain shadow-2xl">
             <div id="lightboxCaption" class="text-xs font-medium text-zinc-200"></div>
         </div>
     </div>
 
     <script src="<?= e(url('/assets/js/app.js')) ?>"></script>
 </body>
+
 </html>
-    <?php
+<?php
 }
 
 function render_auth_header(string $pageTitle): void
@@ -362,6 +386,7 @@ function render_auth_header(string $pageTitle): void
     ?>
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -371,9 +396,11 @@ function render_auth_header(string $pageTitle): void
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="<?= e(url('/assets/css/tailwind.css')) ?>">
 </head>
-<body class="min-h-screen bg-[#f7f8fa] bg-dot-grid text-zinc-900 antialiased flex items-center justify-center p-4 sm:p-6">
+
+<body
+    class="min-h-screen bg-[#f7f8fa] bg-dot-grid text-zinc-900 antialiased flex items-center justify-center p-4 sm:p-6">
     <div class="w-full max-w-md">
-    <?php
+        <?php
 }
 
 function render_auth_footer(): void
@@ -382,6 +409,7 @@ function render_auth_footer(): void
     </div>
     <script src="<?= e(url('/assets/js/app.js')) ?>"></script>
 </body>
+
 </html>
-    <?php
+<?php
 }

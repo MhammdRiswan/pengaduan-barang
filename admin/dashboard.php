@@ -106,7 +106,7 @@ render_header('Dashboard', 'dashboard', false);
             'value' => $completionRate . '%',
             'trend' => $total > 0 ? "$selesai dari $total laporan" : 'Belum ada data',
             'tone'  => $completionRate >= 50 ? 'emerald' : 'amber',
-            'icon'  => 'sparkle',
+            'icon'  => 'check-circle',
         ],
         [
             'label' => 'Sedang Diproses',
@@ -129,61 +129,66 @@ render_header('Dashboard', 'dashboard', false);
     <section class="fk-card">
         <div class="fk-card-header">
             <h2 class="fk-card-title">Pengaduan Terbaru</h2>
-            <a href="<?= e(url('/admin/pengaduan.php')) ?>" class="text-xs font-medium text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition hover:text-zinc-900">
+            <a href="<?= e(url('/admin/pengaduan.php')) ?>"
+                class="text-xs font-medium text-zinc-500 underline decoration-zinc-300 underline-offset-4 transition hover:text-zinc-900">
                 Lihat Semua
             </a>
         </div>
         <?php if (empty($recentReports)): ?>
-            <div class="p-10 text-center text-xs text-zinc-400">Belum ada laporan masuk.</div>
+        <div class="p-10 text-center text-xs text-zinc-400">Belum ada laporan masuk.</div>
         <?php else: ?>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs">
-                    <thead class="border-b border-zinc-100 bg-zinc-50/70 text-[11.5px] font-medium text-zinc-500">
-                        <tr>
-                            <th class="px-5 py-3 font-medium">Lokasi &amp; Nomor</th>
-                            <th class="px-4 py-3 font-medium">Kategori</th>
-                            <th class="px-4 py-3 font-medium">Pelapor</th>
-                            <th class="px-4 py-3 font-medium">Petugas</th>
-                            <th class="px-4 py-3 font-medium">Tanggal</th>
-                            <th class="px-4 py-3 font-medium">Status</th>
-                            <th class="px-5 py-3 text-right font-medium">Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-zinc-100">
-                        <?php foreach ($recentReports as $row):
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead class="border-b border-zinc-100 bg-zinc-50/70 text-[11.5px] font-medium text-zinc-500">
+                    <tr>
+                        <th class="px-5 py-3 font-medium">Lokasi &amp; Nomor</th>
+                        <th class="px-4 py-3 font-medium">Kategori</th>
+                        <th class="px-4 py-3 font-medium">Pelapor</th>
+                        <th class="px-4 py-3 font-medium">Petugas</th>
+                        <th class="px-4 py-3 font-medium">Tanggal</th>
+                        <th class="px-4 py-3 font-medium">Status</th>
+                        <th class="px-5 py-3 text-right font-medium">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-zinc-100">
+                    <?php foreach ($recentReports as $row):
                             $meta = kategori_meta($row['kategori']);
                         ?>
-                            <tr class="transition-colors hover:bg-zinc-50/70">
-                                <td class="px-5 py-3.5">
-                                    <div class="flex items-center gap-3">
-                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
-                                              style="background: <?= e($meta['bg']) ?>; color: <?= e($meta['color']) ?>;">
-                                            <span class="h-3.5 w-3.5 block [&>svg]:h-full [&>svg]:w-full"><?= $meta['svg'] ?></span>
-                                        </span>
-                                        <div class="min-w-0">
-                                            <div class="truncate font-semibold text-zinc-900"><?= e($row['lokasi']) ?></div>
-                                            <div class="font-mono text-[11px] text-zinc-400"><?= e($row['nomor_laporan']) ?></div>
-                                        </div>
+                    <tr class="transition-colors hover:bg-zinc-50/70">
+                        <td class="px-5 py-3.5">
+                            <div class="flex items-center gap-3">
+                                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg"
+                                    style="background: <?= e($meta['bg']) ?>; color: <?= e($meta['color']) ?>;">
+                                    <span
+                                        class="h-3.5 w-3.5 block [&>svg]:h-full [&>svg]:w-full"><?= $meta['svg'] ?></span>
+                                </span>
+                                <div class="min-w-0">
+                                    <div class="truncate font-semibold text-zinc-900"><?= e($row['lokasi']) ?></div>
+                                    <div class="font-mono text-[11px] text-zinc-400"><?= e($row['nomor_laporan']) ?>
                                     </div>
-                                </td>
-                                <td class="px-4 py-3.5 text-zinc-600"><?= e($row['kategori']) ?></td>
-                                <td class="px-4 py-3.5 text-zinc-700"><?= e($row['nama_pelapor']) ?></td>
-                                <td class="px-4 py-3.5 text-zinc-600"><?= e($row['nama_petugas'] ?: '-') ?></td>
-                                <td class="px-4 py-3.5 whitespace-nowrap text-zinc-500"><?= e(format_tanggal($row['tanggal'], false)) ?></td>
-                                <td class="px-4 py-3.5">
-                                    <span class="fk-badge <?= e(status_badge_class($row['status'])) ?>"><?= e($row['status']) ?></span>
-                                </td>
-                                <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                                    <a href="<?= e(url('/admin/detail_pengaduan.php?id=' . $row['id_pengaduan'])) ?>"
-                                       class="text-xs font-medium text-zinc-600 transition hover:text-zinc-900">
-                                        Kelola &rarr;
-                                    </a>
-                                </td>
-                            </tr>
-                        <?php endforeach; ?>
-                    </tbody>
-                </table>
-            </div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3.5 text-zinc-600"><?= e($row['kategori']) ?></td>
+                        <td class="px-4 py-3.5 text-zinc-700"><?= e($row['nama_pelapor']) ?></td>
+                        <td class="px-4 py-3.5 text-zinc-600"><?= e($row['nama_petugas'] ?: '-') ?></td>
+                        <td class="px-4 py-3.5 whitespace-nowrap text-zinc-500">
+                            <?= e(format_tanggal($row['tanggal'], false)) ?></td>
+                        <td class="px-4 py-3.5">
+                            <span
+                                class="fk-badge <?= e(status_badge_class($row['status'])) ?>"><?= e($row['status']) ?></span>
+                        </td>
+                        <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                            <a href="<?= e(url('/admin/detail_pengaduan.php?id=' . $row['id_pengaduan'])) ?>"
+                                class="text-xs font-medium text-zinc-600 transition hover:text-zinc-900">
+                                Kelola &rarr;
+                            </a>
+                        </td>
+                    </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
         <?php endif; ?>
         <div class="h-3.5 border-t border-zinc-100 bg-hatch-strip opacity-75"></div>
     </section>

@@ -104,7 +104,7 @@ render_header('Dashboard', 'dashboard', false);
             'value' => $completionRate . '%',
             'trend' => $total > 0 ? "$selesai dari $total tugas" : 'Belum ada tugas',
             'tone'  => $completionRate >= 50 ? 'emerald' : 'amber',
-            'icon'  => 'sparkle',
+            'icon'  => 'check-circle',
         ],
         [
             'label' => 'Sedang Diproses',
